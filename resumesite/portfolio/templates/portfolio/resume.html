@@ -1,0 +1,34 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{{ person.name }} - Resume{% endblock %}
+
+{% block content %}
+
+<div class="header" style="display:flex; gap:20px; align-items:center;">
+    {% if person.image %}
+        <img src="{{ person.image.url }}" width="150" style="border-radius:8px; object-fit:cover;">
+    {% endif %}
+    <div>
+        <h1>{{ person.name }}</h1>
+        <h3>{{ person.title }}</h3>
+        <p>Email: {{ person.email }}<br>Phone: {{ person.phone }}</p>
+    </div>
+</div>
+
+<h2>About Me</h2>
+<p>{{ person.bio }}</p>
+
+<h2>Skills</h2>
+<ul>
+    {% for skill in skills_list %}
+        <li>{{ skill }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Experience</h2>
+<p>{{ person.experience|linebreaks }}</p>
+
+<h2>Education</h2>
+<p>{{ person.education|linebreaks }}</p>
+
+{% endblock %}
